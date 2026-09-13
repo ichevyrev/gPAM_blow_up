@@ -1,0 +1,1034 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lesssimc}{\lesssim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\title{A Two-Dimensional Counterexample to Global Existence for a Vector-Valued Multiplicative Heat Equation}
+\author{}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a pathwise counterexample to global-in-time existence for a vector-valued multiplicative stochastic heat equation interpreted in a regularity-structure sense.  The target is two-dimensional and the driving signal has four scalar components.  For every $\beta\in(1,4/3)$ we construct a sequence of smooth admissible noncanonical models, converging to an admissible limiting model with noise regularity $-\beta$, such that the corresponding solution blows up in finite time.  In fact the first-level noises of the limiting model belong to $\cap_{\ve>0}\cC^{-1-\ve}_{\s}$.  The example is not a BPHZ model of a fixed random noise; it uses deterministic, space-time dependent counterterms chosen in the model.
+\end{abstract}
+
+\tableofcontents
+
+\section{Statement of the result}
+
+Let
+\[
+        L=\partial_t-\partial_x^2,
+        \qquad \T=\R/(2\pi\mathbb Z),
+        \qquad e(x)=(\cos x,\sin x).
+\]
+We consider a multiplicative equation with four scalar drivers,
+\begin{equation}\label{eq:formal-spde}
+        Lu=\sum_{i=1}^4 g_i(u)\,\Xi_i,
+        \qquad u:[0,T]\times\T\to\R^2,
+\end{equation}
+interpreted by a model in the standard regularity structure for locally subcritical semilinear heat equations.  The coefficients $g_i$ are smooth bounded vector fields on $\R^2$, with all derivatives bounded.
+
+The conclusion is the following.
+
+\begin{theorem}[Counterexample]\label{thm:main}
+For every $\beta\in(1,4/3)$ there exist vector fields
+\[
+        g_i\in C_b^\infty(\R^2;\R^2),\qquad i=1,\ldots,4,
+\]
+an admissible model $Z$ for \eqref{eq:formal-spde} with noise homogeneities $|\Xi_i|=-\beta$, and a smooth initial condition $u_0:\T\to\R^2$, such that the corresponding local regularity-structure solution satisfies
+\[
+        u(t,x)=r(t)e(x),\qquad 0\le t<T_*,
+\]
+where $T_*<\infty$ and
+\[
+        r(t)\uparrow\infty\qquad\text{as }t\uparrow T_*.
+\]
+In particular the maximal solution cannot be continued through $T_*$.  The first-level noises of $Z$ are represented by distributions belonging to
+\[
+        \bigcap_{\ve>0}\cC_{\s}^{-1-\ve}.
+\]
+Moreover $Z$ is obtained as the limit of smooth admissible noncanonical models whose model norms stay bounded on a fixed time interval strictly larger than $[0,T_*]$.
+\end{theorem}
+
+\begin{remark}
+The theorem is a counterexample to a pathwise global-existence statement for arbitrary admissible models.  It is not a counterexample for the BPHZ lift of a prescribed Gaussian noise, for a canonical lift, or for the orbit of a canonical model under the standard finite-dimensional renormalisation group; see \cite{BHZ2019,CH16}.  Our approximating objects are smooth admissible but noncanonical models: their second-level products are modified by deterministic space-time dependent functions.  We use the word ``counterterm'' only for this explicit second-level subtraction, not to assert that the models arise from a standard renormalisation-group action.
+\end{remark}
+
+\section{The coefficient and the exploding profile}
+
+\subsection{The coefficient}
+
+Choose a smooth bounded map $E:\R^2\to\R^2$ such that all derivatives of $E$ are bounded and
+\begin{equation}\label{eq:E-radial}
+        E(w)=\frac{w}{|w|}\qquad\text{for } |w|\ge1.
+\end{equation}
+This is obtained by multiplying $w/|w|$ by a radial cutoff which is zero near the origin and one outside $\{|w|\ge1\}$.
+
+Define
+\begin{equation}\label{eq:H-def}
+        H(w)=\bigl(\cos w_1,\,\sin w_1,\,\cos w_2,\,\sin w_2\bigr)\in\R^4,
+\end{equation}
+and set
+\begin{equation}\label{eq:g-def}
+        g_i(w)=E(w)H_i(w),\qquad i=1,\ldots,4.
+\end{equation}
+Then $g_i\in C_b^\infty(\R^2;\R^2)$ for each $i$.
+
+For later use we record the elementary identities
+\begin{equation}\label{eq:H-identities}
+        |H(w)|^2=2,
+        \qquad
+        H(w)\cdot DH(w)v=0,
+        \qquad
+        |DH(w)v|^2=|v|^2,
+\end{equation}
+where the last two identities follow pairwise from the sine-cosine relations.
+
+\subsection{Choice of the radius}
+
+Let
+\begin{equation}\label{eq:a-def}
+        a(r)=\frac{(\log r)^2}{r},\qquad r>1.
+\end{equation}
+Define
+\begin{equation}\label{eq:F-def}
+        F(r)=\frac{a(r)r^2-(1+2a(r)^2)r}{1+2a(r)^2-2a'(r)}.
+\end{equation}
+We let $r$ solve
+\begin{equation}\label{eq:r-ode}
+        r'(t)=F(r(t)),\qquad r(0)=e^4.
+\end{equation}
+The next lemma establishes the finite-time explosion of this scalar ODE.
+
+\begin{lemma}\label{lem:r-explodes}
+The solution of \eqref{eq:r-ode} is increasing and explodes at a finite time $T_*$.  More precisely,
+\[
+        F(r)>0\quad(r\ge e^4),
+        \qquad
+        F(r)\sim r(\log r)^2\quad(r\to\infty),
+\]
+and therefore
+\[
+        T_*:=\int_{e^4}^{\infty}\frac{\dd s}{F(s)}<\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\ell=\log r$.  Then
+\[
+        a(r)r^2=r\ell^2,
+        \qquad
+        2a(r)^2r=\frac{2\ell^4}{r}.
+\]
+Hence the numerator of \eqref{eq:F-def} is
+\[
+        r\ell^2-r-\frac{2\ell^4}{r}
+        =r\left(\ell^2-1-\frac{2\ell^4}{r^2}\right).
+\]
+For $\ell\ge4$ the function $\ell^4e^{-2\ell}$ is decreasing, since
+\[
+        \frac{\dd}{\dd\ell}(\ell^4e^{-2\ell})
+        =2\ell^3e^{-2\ell}(2-\ell)\le0.
+\]
+Consequently
+\[
+        \ell^2-1-2\ell^4e^{-2\ell}
+        \ge 15-2\cdot4^4e^{-8}>0.
+\]
+Thus the numerator is strictly positive on the entire half-line $[e^4,\infty)$.  Also
+\[
+        a'(r)=\frac{2\log r-(\log r)^2}{r^2}<0
+        \qquad (r\ge e^4),
+\]
+so the denominator $1+2a^2-2a'$ is strictly larger than one.  This proves $F(r)>0$ for $r\ge e^4$.
+
+As $r\to\infty$, $a(r)\to0$ and $a'(r)\to0$, while the numerator is $r(\log r)^2(1+o(1))$.  Hence $F(r)\sim r(\log r)^2$.  The explosion time is therefore
+\[
+        \int_{e^4}^{\infty}\frac{\dd r}{F(r)}
+        <\infty,
+\]
+because it is comparable at infinity to $\int^\infty (r(\log r)^2)^{-1}\dd r$.
+\end{proof}
+
+Set
+\begin{equation}\label{eq:b-def}
+        b(t)=a(r(t)).
+\end{equation}
+The reason for this particular choice is the following identity.
+
+\begin{lemma}\label{lem:scalar-identity}
+Let $B(t)=r'(t)+r(t)$.  Then
+\begin{equation}\label{eq:key-scalar-identity}
+        (1+2b(t)^2)B(t)=2b'(t)+b(t)r(t)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $b=a(r)$ and $b'=a'(r)r'$, equation \eqref{eq:key-scalar-identity} is equivalent to
+\[
+        (1+2a^2)(r'+r)=2a'r'+ar^2.
+\]
+Solving this for $r'$ gives exactly \eqref{eq:F-def}.
+\end{proof}
+
+\section{A smooth calculation}
+
+In this section all functions are smooth.  Define
+\begin{equation}\label{eq:u-profile}
+        u(t,x)=r(t)e(x),
+        \qquad e(x)=(\cos x,\sin x),
+\end{equation}
+and
+\begin{equation}\label{eq:W-xi-def-smooth}
+        W_i(t,x)=b(t)H_i(u(t,x)),
+        \qquad
+        \xi_i(t,x)=LW_i(t,x).
+\end{equation}
+We shall later approximate these functions beyond the explosion time.  For the moment we work on a compact subinterval of $[0,T_*)$.
+
+We also introduce the counterterms
+\begin{equation}\label{eq:C-def-smooth}
+        C_{ij}(t,x)=W_i(t,x)\xi_j(t,x),
+        \qquad i,j=1,\ldots,4.
+\end{equation}
+The smooth modified equation associated with these data is
+\begin{equation}\label{eq:renormalised-smooth-eqn}
+        Lu=\sum_{j=1}^4g_j(u)\xi_j
+        -\sum_{i,j=1}^4 C_{ij}\,Dg_j(u)g_i(u).
+\end{equation}
+We now verify that the explicit $u$ in \eqref{eq:u-profile} solves \eqref{eq:renormalised-smooth-eqn}.
+
+\begin{lemma}\label{lem:first-term}
+For $u(t,x)=r(t)e(x)$ and $W_i=bH_i(u)$ one has
+\begin{equation}\label{eq:first-term-id}
+        \sum_{i=1}^4 H_i(u)\xi_i=2b'+br^2.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:g-xi-sum}
+        \sum_{i=1}^4g_i(u)\xi_i=(2b'+br^2)e.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $u_1=r\cos x$ and $u_2=r\sin x$.  For a smooth scalar function $h$ and $y=y(t,x)$,
+\[
+        Lh(y)=h'(y)Ly-h''(y)(\partial_xy)^2.
+\]
+For $h=\cos$ or $h=\sin$, $h''=-h$.  Also
+\[
+        Lu_k=(r'+r)e_k=B e_k,
+        \qquad
+        \partial_xu_k=r\partial_xe_k.
+\]
+Thus
+\[
+        L\bigl(bh(u_k)\bigr)
+        =b'h(u_k)+b h'(u_k)B e_k+b h(u_k)r^2(\partial_xe_k)^2.
+\]
+Multiplying by $h(u_k)$ and summing over the cosine and sine belonging to the same coordinate $u_k$ gives
+\[
+        b'+br^2(\partial_xe_k)^2,
+\]
+because $\cos\cdot(-\sin)+\sin\cdot\cos=0$ and $\cos^2+\sin^2=1$.  Summing over $k=1,2$ gives
+\[
+        2b'+br^2\bigl((\partial_xe_1)^2+(\partial_xe_2)^2\bigr)
+        =2b'+br^2,
+\]
+since $(\partial_x\cos x)^2+(\partial_x\sin x)^2=1$.  This proves \eqref{eq:first-term-id}.  Since $|u|=r\ge e^4>1$, we have $E(u)=e$, and hence $g_i(u)=eH_i(u)$.  Equation \eqref{eq:g-xi-sum} follows.
+\end{proof}
+
+\begin{lemma}\label{lem:counterterm-term}
+Along the profile $u=r e$ one has
+\begin{equation}\label{eq:counterterm-id}
+        \sum_{i,j=1}^4C_{ij}\,Dg_j(u)g_i(u)=2b^2B e.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First,
+\[
+        \sum_{i=1}^4 W_i g_i(u)
+        =b\sum_{i=1}^4H_i(u)^2e=2be.
+\]
+Therefore
+\begin{align*}
+        \sum_{i,j}C_{ij}Dg_j(u)g_i(u)
+        &=\sum_j\xi_jDg_j(u)\left(\sum_iW_ig_i(u)\right)  \\
+        &=2b\sum_j\xi_jDg_j(u)e.
+\end{align*}
+Since $E(w)=w/|w|$ for $|w|\ge1$, its derivative in the radial direction vanishes.  Hence
+\[
+        Dg_j(u)e=e\,\partial_rH_j(re),
+\]
+where $\partial_r$ differentiates $H_j(re(x))$ with respect to $r$ at fixed $x$.  It remains to compute
+\[
+        \sum_j\partial_rH_j(re)\xi_j.
+\]
+For the pair depending on $u_k=re_k$, the two derivatives are
+\[
+        \partial_r\cos(re_k)=-e_k\sin(re_k),
+        \qquad
+        \partial_r\sin(re_k)=e_k\cos(re_k).
+\]
+Using the formula for $L(bh(u_k))$ from the proof of Lemma \ref{lem:first-term}, the terms involving $b'$ and $br^2(\partial_xe_k)^2$ cancel, while the terms involving $B$ give
+\[
+        bB e_k^2.
+\]
+Summing over $k=1,2$ gives $bB$.  Thus
+\[
+        \sum_{i,j}C_{ij}Dg_j(u)g_i(u)=2b^2B e.
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:smooth-solution}
+The function $u(t,x)=r(t)e(x)$ solves the smooth modified equation \eqref{eq:renormalised-smooth-eqn} on $[0,T_*)$.
+\end{proposition}
+
+\begin{proof}
+Since $Le=(\partial_t-\partial_x^2)e=e$, one has
+\[
+        Lu=(r'+r)e=Be.
+\]
+By Lemmas \ref{lem:first-term} and \ref{lem:counterterm-term}, the right hand side of \eqref{eq:renormalised-smooth-eqn} is
+\[
+        (2b'+br^2)e-2b^2Be.
+\]
+This equals $Be$ by \eqref{eq:key-scalar-identity}.
+\end{proof}
+
+\section{Smooth approximations through the explosion time}
+
+The functions just constructed are only defined up to $T_*$.  We now build smooth global approximations with uniformly controlled model norms on a time interval beyond $T_*$.  First choose $\delta_0>0$ so small that the solution of $r'=F(r)$ with $r(0)=e^4$ extends smoothly to $[-2\delta_0,0]$ and stays in $(e^3,\infty)$ there.  Extend this function further to all negative times by one fixed smooth positive function, agreeing with the ODE solution on $[-2\delta_0,0]$.  This gives a common, $N$-independent negative-time extension; its values outside the support of the cutoff below will play no role.
+
+Fix a smooth cutoff $\chi:[0,\infty)\to[0,1]$ such that
+\[
+        \chi=1\text{ on }[0,1],\qquad \chi=0\text{ on }[2,\infty).
+\]
+For each integer $N\ge e^4$ let $r_N$ solve on $[-2\delta_0,\infty)$
+\begin{equation}\label{eq:rN-def}
+        r_N'=F(r_N)\chi(r_N/N),
+        \qquad r_N(0)=e^4.
+\end{equation}
+Since $r_N(t)\le e^4\le N$ for $t\le0$, all $r_N$ coincide with the common extension there.  For $t\ge0$, $r_N$ is smooth and nondecreasing, and
+\begin{equation}\label{eq:rN-bounds-basic}
+        e^4\le r_N(t)\le 2N,
+        \qquad
+        r_N(t)=r(t)\quad\text{until }r(t)=N.
+\end{equation}
+We choose one smooth cutoff $\vartheta\in C_c^\infty(\R)$ with
+\[
+        \vartheta=1\quad\text{on }[-\delta_0,T_*+1],
+        \qquad
+        \supp\vartheta\subset(-2\delta_0,T_*+2).
+\]
+To keep notation light, it is absorbed into the definitions below:
+\begin{equation}\label{eq:WN-xiN-def}
+        b_N(t)=a(r_N(t)),
+        \qquad
+        W_i^N(t,x)=\vartheta(t)b_N(t)H_i(r_N(t)e(x)),
+        \qquad
+        \xi_i^N=LW_i^N.
+\end{equation}
+The counterterms are
+\begin{equation}\label{eq:CN-def}
+        C_{ij}^N=W_i^N\xi_j^N.
+\end{equation}
+
+The estimates below are local on a fixed compact time interval $I$ containing $[0,T_*+1]$.  All implicit constants may depend on $I$ and on the cutoff $\vartheta$, but not on $N$.
+
+\begin{lemma}[Pointwise estimates]\label{lem:pointwise-W}
+For every $p>1$ there exists $C_p<\infty$, independent of $N$, such that on $I\times\T$,
+\begin{equation}\label{eq:pointwise-W-est}
+\begin{aligned}
+        |W_i^N|&\le C_pr_N^{p-2},\\
+        |\partial_xW_i^N|&\le C_pr_N^{p-1},\\
+        |\partial_tW_i^N|+|\partial_x^2W_i^N|&\le C_pr_N^{p}.
+\end{aligned}
+\end{equation}
+Consequently
+\begin{equation}\label{eq:xi-pointwise-est}
+        |\xi_i^N|\le C_pr_N^p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the common negative-time region all $r_N$ coincide with one fixed smooth function and all corresponding derivatives of $W_i^N$ are bounded uniformly in $N$.  Those contributions can therefore be absorbed into the constants below.  On nonnegative times one has $r_N\ge e^4$; there the derivatives falling on the fixed cutoff $\vartheta$ are bounded by the same (or better) estimates.  It is therefore enough to carry out the pointwise calculation for $t\ge0$ and to suppress the harmless cutoff derivatives.
+
+For $r\ge e^4$ and every $p>1$,
+\[
+        a(r)=\frac{(\log r)^2}{r}\le C_pr^{p-2}.
+\]
+This gives the first bound.  Differentiating in space gives one factor $r_N$, hence
+\[
+        |\partial_xW_i^N|\lesssim a(r_N)r_N
+        =(\log r_N)^2\le C_pr_N^{p-1}.
+\]
+A second spatial derivative gives at most two factors of $r_N$, hence
+\[
+        |\partial_x^2W_i^N|\lesssim a(r_N)(r_N+r_N^2)
+        \lesssim r_N(\log r_N)^2\le C_pr_N^p.
+\]
+It remains to estimate the time derivative.  From \eqref{eq:F-def} and the cutoff in \eqref{eq:rN-def},
+\[
+        |r_N'|\lesssim r_N(\log r_N)^2.
+\]
+Moreover
+\[
+        |a'(r)|\lesssim \frac{(\log r)^2}{r^2}.
+\]
+Thus
+\[
+        |b_N'|=|a'(r_N)r_N'|\lesssim \frac{(\log r_N)^4}{r_N},
+\]
+and the derivative of the oscillatory factor contributes
+\[
+        a(r_N)|r_N'|\lesssim (\log r_N)^4.
+\]
+Both quantities are bounded by $C_pr_N^p$ for every $p>1$.  This proves \eqref{eq:pointwise-W-est}, and \eqref{eq:xi-pointwise-est} follows from $\xi_i^N=\partial_tW_i^N-\partial_x^2W_i^N$.
+\end{proof}
+
+\section{The first-level regularity}
+
+We use parabolic scaling $\s=(2,1)$ and write $d_{\s}((t,x),(s,y))=|t-s|^{1/2}+|x-y|$.  The following elementary estimate is the main analytic input.
+
+\begin{lemma}[Uniform Hölder control of the potentials]\label{lem:W-holder}
+Let $1<p<2$.  Then
+\begin{equation}\label{eq:W-holder-bound}
+        \sup_N\|W_i^N\|_{\cC^{2-p}_{\s}(I\times\T)}<\infty.
+\end{equation}
+Moreover $W_i^N$ converges uniformly on $I\times\T$ to a limit $W_i$, and for every $\bar\beta\in(p,2)$,
+\begin{equation}\label{eq:W-conv-lower}
+        W_i^N\longrightarrow W_i
+        \qquad\text{in }\cC^{2-\bar\beta}_{\s}(I\times\T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $2-p\in(0,1)$, it suffices to prove a uniform parabolic H\"older estimate.  Let $z=(t,x)$ and $z'=(s,y)$, put
+\[
+        \lambda=d_{\s}(z,z')\le1,
+\]
+and let $R$ be the minimum of $r_N$ on the time interval between $t$ and $s$.  By monotonicity, $R$ is attained at the earlier time.
+
+We first justify a comparison that will be used repeatedly.  Write
+\[
+        q_N=\log r_N.
+\]
+The bound $r_N'\lesssim r_N(\log r_N)^2$ implies
+\begin{equation}\label{eq:qN-differential}
+        0\le q_N'\le Cq_N^2.
+\end{equation}
+Suppose that $q_N(t_0)=q_0=\log R$ and that $0\le h\le\lambda^2$.  Comparison with the solution of $q'=Cq^2$ yields, as long as the denominator is positive,
+\[
+        q_N(t_0+h)\le \frac{q_0}{1-Cq_0h}.
+\]
+If $\lambda R\le c$, then
+\[
+        Cq_0h\le Cc^2\frac{\log R}{R^2}.
+\]
+Since $R\ge e^3$ on the common negative-time extension and $R\ge e^4$ for nonnegative times, the right hand side is uniformly small once $c>0$ is chosen sufficiently small.  More importantly,
+\[
+        0\le q_N(t_0+h)-q_0
+        \le \frac{Cq_0^2h}{1-Cq_0h}
+        \le Cc^2\frac{(\log R)^2}{R^2}.
+\]
+After decreasing $c$ once more, this is at most $\log2$.  Hence
+\begin{equation}\label{eq:rN-comparable}
+        R\le r_N(\tau)\le2R
+\end{equation}
+throughout every time interval of length at most $\lambda^2$ whenever $\lambda R\le c$.  This avoids any circular use of the desired comparability.
+
+Assume first that $\lambda R\le c$.  Join $z$ to $z'$ by first moving in space and then in time.  Lemma~\ref{lem:pointwise-W}, together with \eqref{eq:rN-comparable}, gives
+\begin{align*}
+        |W_i^N(z)-W_i^N(z')|
+        &\lesssim |x-y|R^{p-1}+|t-s|R^p\\
+        &\lesssim \lambda R^{p-1}+\lambda^2R^p\\
+        &=\lambda^{2-p}\bigl((\lambda R)^{p-1}+(\lambda R)^p\bigr)
+        \lesssim \lambda^{2-p}.
+\end{align*}
+
+Assume next that $\lambda R>c$.  Since $p-2<0$ and $r_N$ is nondecreasing, the amplitude estimate in Lemma~\ref{lem:pointwise-W} gives at both endpoints
+\[
+        |W_i^N|\lesssim R^{p-2}.
+\]
+Therefore
+\[
+        |W_i^N(z)-W_i^N(z')|
+        \lesssim R^{p-2}
+        \lesssim \lambda^{2-p},
+\]
+because $R>c\lambda^{-1}$.  This proves \eqref{eq:W-holder-bound}.
+
+We now prove uniform convergence quantitatively.  For $N\ge e^4$ define
+\[
+        t_N:=\inf\{t\ge0:r(t)=N\}.
+\]
+Then $t_N\uparrow T_*$ and $r_N=r$ on $[-2\delta_0,t_N]$.  Since
+\[
+        a'(r)=\frac{2\log r-(\log r)^2}{r^2}<0
+        \qquad(r\ge e^4),
+\]
+the function $a$ is decreasing on the relevant half-line.  Define the limiting potential by
+\begin{equation}\label{eq:W-limit-def}
+        W_i(t,x)=
+        \begin{cases}
+        \vartheta(t)a(r(t))H_i(r(t)e(x)),&t<T_*,\\
+        0,&t\ge T_*.
+        \end{cases}
+\end{equation}
+It is continuous at $T_*$ because $a(r)\to0$.  Before $t_N$ the approximating and limiting potentials agree.  On $[t_N,T_*)$ both radii are at least $N$, while on $[T_*,\infty)$ the limiting potential is zero and $r_N\ge N$.  Hence, using $|H_i|\le1$ and $|\vartheta|\le1$,
+\begin{equation}\label{eq:WN-uniform-conv}
+        \|W_i^N-W_i\|_{L^\infty(I\times\T)}
+        \le 2a(N)=2\frac{(\log N)^2}{N}\longrightarrow0.
+\end{equation}
+
+Finally, let $p<\bar\beta<2$.  Then $0<2-\bar\beta<2-p<1$.  The standard interpolation inequality between $C^0$ and $\cC_{\s}^{2-p}$ gives
+\[
+        \|W_i^N-W_i\|_{\cC_{\s}^{2-\bar\beta}}
+        \lesssim
+        \|W_i^N-W_i\|_{L^\infty}^{1-\theta}
+        \|W_i^N-W_i\|_{\cC_{\s}^{2-p}}^{\theta},
+        \qquad
+        \theta=\frac{2-\bar\beta}{2-p}\in(0,1).
+\]
+The second factor is uniformly bounded by \eqref{eq:W-holder-bound}, while the first tends to zero by \eqref{eq:WN-uniform-conv}.  This proves \eqref{eq:W-conv-lower} for every $\bar\beta\in(p,2)$.
+\end{proof}
+
+\begin{proposition}[First-level convergence]\label{prop:first-level}
+For every $\bar\beta\in(1,2)$,
+\begin{equation}\label{eq:xi-conv-C-beta}
+        \xi_i^N=LW_i^N\longrightarrow \xi_i:=LW_i
+        \qquad\text{in }\cC_{\s}^{-\bar\beta}(I\times\T).
+\end{equation}
+In particular
+\[
+        \xi_i\in\bigcap_{\ve>0}\cC_{\s}^{-1-\ve}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\bar\beta\in(1,2)$ and choose $p\in(1,\bar\beta)$.  Lemma \ref{lem:W-holder} gives $W_i^N\to W_i$ in $\cC_{\s}^{2-\bar\beta}$.  Since $L$ is a differential operator of parabolic order two, it is continuous from $\cC_{\s}^{2-\bar\beta}$ to $\cC_{\s}^{-\bar\beta}$.  This proves \eqref{eq:xi-conv-C-beta}.  Hence $\xi_i\in\cC_{\s}^{-1-\ve}$ for every $\ve\in(0,1)$.  If $\ve\ge1$, choose any $\ve_0\in(0,1)$ with $\ve_0<\ve$ and use the standard embedding
+$\cC_{\s}^{-1-\ve_0}\hookrightarrow\cC_{\s}^{-1-\ve}$ on the compact cylinder.  This proves the intersection statement for all $\ve>0$.
+\end{proof}
+
+\section{The truncated regularity structure and the noncanonical models}
+
+We now make the regularity-structure input completely explicit.  Fix
+\begin{equation}\label{eq:beta-range}
+        1<\beta<\frac43
+\end{equation}
+and choose
+\begin{equation}\label{eq:gamma-choice}
+        \beta<\gamma<4-2\beta.
+\end{equation}
+Set
+\begin{equation}\label{eq:delta-choice}
+        \delta=\gamma-\beta.
+\end{equation}
+Then
+\[
+        0<\delta<4-3\beta<1.
+\]
+This elementary inequality is the reason that the first subcritical regime is especially transparent.
+
+\subsection{The complete truncation needed by the fixed point}
+
+We use parabolic scaling $\s=(2,1)$ and assign
+\[
+        |\Xi_i|=-\beta,\qquad |\mathsf X|=1,
+        \qquad |\mathcal I\tau|=|\tau|+2.
+\]
+Here $\mathsf X$ denotes the spatial polynomial.  Since $\gamma<4-2\beta<2$, the non-polynomial symbols in the solution sector below homogeneity $\gamma$ are only
+\begin{equation}\label{eq:solution-sector-symbols}
+        \mathcal I(\Xi_i),\qquad
+        |\mathcal I(\Xi_i)|=2-\beta,
+        \qquad i=1,\ldots,4,
+\end{equation}
+together with the polynomial symbols $\mathbf1$ and $\mathsf X$.  Indeed,
+\[
+        |\mathcal I(\mathcal I(\Xi_i)\Xi_j)|=4-2\beta>\gamma,
+        \qquad
+        |\mathcal I(\mathsf X\Xi_i)|=3-\beta>4-2\beta>\gamma,
+\]
+and
+\[
+        |\mathcal I(\Xi_i)\mathcal I(\Xi_k)|=4-2\beta>\gamma.
+\]
+
+The right hand side $g_j(U)\Xi_j$ is required only below homogeneity $\delta=\gamma-\beta$.  Its complete list of noise-containing symbols is
+\begin{equation}\label{eq:rhs-sector-symbols}
+        \Xi_j,\qquad
+        \mathsf X\Xi_j,\qquad
+        \tau_{ij}:=\mathcal I(\Xi_i)\Xi_j,
+        \qquad i,j=1,\ldots,4,
+\end{equation}
+with homogeneities
+\begin{equation}\label{eq:homogeneities}
+        |\Xi_j|=-\beta,
+        \qquad
+        |\mathsf X\Xi_j|=1-\beta,
+        \qquad
+        |\tau_{ij}|=2-2\beta.
+\end{equation}
+There are no further symbols below $\delta$: a term containing three noises has homogeneity at least
+\[
+        4-3\beta>\delta,
+\]
+while $\mathsf X^2\Xi_j$ has homogeneity $2-\beta>\delta$ because $\gamma<2$.  Thus the finite collection \eqref{eq:solution-sector-symbols}--\eqref{eq:rhs-sector-symbols}, together with $\mathbf1$ and $\mathsf X$, is the entire truncation that enters the fixed-point argument.
+
+\begin{remark}[Meaning of ``admissible'' and ``noncanonical'']\label{rem:noncanonical}
+We use admissibility in the sense of the regularity-structure integration identities: the model realises the polynomial sector canonically and realises $\mathcal I$ through the chosen kernel $K$.  Admissibility does \emph{not} require the model to realise a non-polynomial product such as $\mathcal I(\Xi_i)\Xi_j$ by pointwise multiplication of the realisations of its factors.  Our freedom is precisely to prescribe this second level noncanonically.  The models below are therefore smooth admissible noncanonical models.  We do not claim that they belong to the standard renormalisation-group orbit of a canonical smooth model; compare \cite{Hairer2014,BHZ2019}.
+\end{remark}
+
+\subsection{The kernel and the smooth models}
+
+Let $P$ denote the causal periodic heat kernel for $L=\partial_t-\partial_x^2$, so that $LP=\delta$ in the sense of distributions.  Choose the usual causal compactly supported singular kernel $K$ which agrees with $P$ near the origin and has the required vanishing moments.  Write
+\begin{equation}\label{eq:heat-kernel-decomposition}
+        P=K+\widehat K.
+\end{equation}
+Then $\widehat K$ is smooth and, for a smooth compactly supported function $S$,
+\begin{equation}\label{eq:parametrix}
+        LK=\delta+S,
+        \qquad
+        L\widehat K=-S.
+\end{equation}
+The abstract integration map $\mathcal I$ below realises only the singular kernel $K$; the smooth convolution with $\widehat K$ will be included separately in the abstract heat solution operator when we formulate the fixed-point problem.  The common negative-time extension and the cutoff $\vartheta$ from the previous section ensure that all model convolutions with $K$ are ordinary convolutions on space-time, with no initial-time boundary term.
+
+Define
+\begin{equation}\label{eq:QY-def}
+        Q_i^N=K*\xi_i^N,
+        \qquad
+        Y_i^N=Q_i^N-W_i^N.
+\end{equation}
+Since $\xi_i^N=LW_i^N$ and convolution commutes with $L$,
+\[
+        Q_i^N=(LK)*W_i^N=W_i^N+S*W_i^N,
+\]
+so
+\begin{equation}\label{eq:Y-smooth}
+        Y_i^N=S*W_i^N.
+\end{equation}
+By \eqref{eq:WN-uniform-conv}, for every $m\ge0$,
+\begin{equation}\label{eq:Y-conv-smooth}
+        Y_i^N\longrightarrow Y_i:=S*W_i
+        \qquad\text{in }C^m(I\times\T).
+\end{equation}
+
+For $z=(t,x)$ and $\bar z=(\bar t,\bar x)$ define $\Pi_z^N$ on the complete truncated basis by
+\begin{align}
+        \Pi_z^N\mathbf1(\bar z)&=1,\label{eq:model-one}\\
+        \Pi_z^N\mathsf X(\bar z)&=\bar x-x,\label{eq:model-X}\\
+        \Pi_z^N\Xi_i&=\xi_i^N,\label{eq:model-Xi}\\
+        \Pi_z^N\mathcal I(\Xi_i)(\bar z)
+        &=Q_i^N(\bar z)-Q_i^N(z),\label{eq:model-IXi}\\
+        \Pi_z^N(\mathsf X\Xi_i)(\bar z)
+        &=(\bar x-x)\xi_i^N(\bar z),\label{eq:model-Xxi}
+\end{align}
+and
+\begin{align}
+        \Pi_z^N\tau_{ij}
+        &=\bigl(Q_i^N-Q_i^N(z)\bigr)\xi_j^N-C_{ij}^N\notag\\
+        &=\bigl(Y_i^N-Y_i^N(z)\bigr)\xi_j^N-W_i^N(z)\xi_j^N.
+        \label{eq:model-tau-main}
+\end{align}
+The second identity follows from $Q_i^N=W_i^N+Y_i^N$ and $C_{ij}^N=W_i^N\xi_j^N$.
+
+The corresponding re-expansion maps are
+\begin{align}
+        \Gamma_{zz'}^N\mathbf1&=\mathbf1,\notag\\
+        \Gamma_{zz'}^N\mathsf X
+        &=\mathsf X+(x-x')\mathbf1,\label{eq:Gamma-X}\\
+        \Gamma_{zz'}^N\Xi_i&=\Xi_i,\notag\\
+        \Gamma_{zz'}^N\mathcal I(\Xi_i)
+        &=\mathcal I(\Xi_i)+\bigl(Q_i^N(z)-Q_i^N(z')\bigr)\mathbf1,
+        \label{eq:Gamma-IXi}\\
+        \Gamma_{zz'}^N(\mathsf X\Xi_i)
+        &=\mathsf X\Xi_i+(x-x')\Xi_i,\label{eq:Gamma-Xxi}\\
+        \Gamma_{zz'}^N\tau_{ij}
+        &=\tau_{ij}+\bigl(Q_i^N(z)-Q_i^N(z')\bigr)\Xi_j.
+        \label{eq:Gamma-tau}
+\end{align}
+Direct substitution shows
+\[
+        \Pi_z^N\Gamma_{zz'}^N=\Pi_{z'}^N
+\]
+on every displayed basis symbol, and the cocycle identity $\Gamma_{zz'}^N\Gamma_{z'z''}^N=\Gamma_{zz''}^N$ follows because all coefficients are increments of $x$ or of $Q_i^N$.
+
+The integration identity is also explicit.  Since $|\Xi_i|+2=2-\beta\in(0,1)$, admissibility requires subtraction only of the zeroth Taylor coefficient, and \eqref{eq:model-IXi} is exactly
+\[
+        \Pi_z^N\mathcal I(\Xi_i)
+        =K*\Pi_z^N\Xi_i-(K*\Pi_z^N\Xi_i)(z).
+\]
+No integration of any other noise-containing symbol lies below $\gamma$, by the homogeneity calculations above.  Hence \eqref{eq:model-one}--\eqref{eq:Gamma-tau} define the whole admissible truncated model needed for the equation.
+
+\subsection{Extension to the full regularity structure}\label{subsec:full-extension}
+
+The preceding finite truncation is all that enters the fixed-point problem, but the statement of Theorem~\ref{thm:main} is formulated for an admissible model on the standard full regularity structure generated by the equation.  We therefore record why no additional choice at higher homogeneity causes a problem.
+
+Starting from the regularity structure and model just constructed, one adjoins the remaining symbols in increasing homogeneity according to the usual recursive rule for the semilinear equation.  Whenever a new abstract integration symbol is added, the extension theorem \cite[Theorem~5.14]{Hairer2014} extends both the regularity structure and the model while leaving the previously constructed model unchanged.  Positive-homogeneity model components are then fixed by the structure-group data and the already constructed lower sector; see also \cite[Proposition~3.31 and Section~8.2]{Hairer2014}.  Repeating this construction yields an admissible model on the full regularity structure.  Local subcriticality implies that below every fixed homogeneity only finitely many symbols are added, so the induction is locally finite.
+
+Most importantly, every extension agrees \emph{exactly} with \eqref{eq:model-one}--\eqref{eq:Gamma-tau} on the finite truncation used below.  In particular the prescribed noncanonical realisations of the symbols $\tau_{ij}$ are not altered.  The same argument applies to the limiting truncated model constructed later.  We henceforth choose one such extension once and for all.  The extension construction is continuous in the model on each fixed finite homogeneity cutoff (this is part of the estimates in the extension theorem), so after making the extensions by the same recursive procedure, convergence of the truncated models below also yields convergence of the full extensions on every fixed finite cutoff.  All fixed-point calculations below involve only the displayed finite truncation, so the choice of extension above homogeneity $\gamma$ is immaterial.
+
+\subsection{Analytic model bounds}
+
+Fix once and for all
+\begin{equation}\label{eq:p-choice}
+        1<p<\beta.
+\end{equation}
+We use the stronger exponent $p$ to obtain compactness at the desired exponent $\beta$.  Let $\mathcal B_m$ be a bounded set of $C^m$ test functions supported in the unit parabolic ball, with $m$ chosen larger than all homogeneities occurring here, and write
+\[
+        \varphi_z^\lambda(\bar t,\bar x)
+        =\lambda^{-3}\varphi\!\left(
+        \frac{\bar t-t}{\lambda^2},
+        \frac{\bar x-x}{\lambda}\right),
+        \qquad \varphi\in\mathcal B_m.
+\]
+All estimates below are uniform in $\varphi\in\mathcal B_m$.
+
+By Lemma~\ref{lem:W-holder} and continuity of $L:\cC_{\s}^{2-p}\to\cC_{\s}^{-p}$,
+\begin{equation}\label{eq:xi-model-bound-p}
+        |\langle\xi_i^N,\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{-p}.
+\end{equation}
+Multiplication by the centred spatial coordinate gives
+\begin{equation}\label{eq:Xxi-bound}
+        |\langle\Pi_z^N(\mathsf X\Xi_i),\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{1-p}.
+\end{equation}
+Moreover $Q_i^N=W_i^N+Y_i^N$ is uniformly bounded in $\cC_{\s}^{2-p}$, so
+\begin{equation}\label{eq:IXi-bound}
+        |\langle\Pi_z^N\mathcal I(\Xi_i),\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{2-p},
+        \qquad
+        |Q_i^N(z)-Q_i^N(z')|
+        \lesssim d_{\s}(z,z')^{2-p}.
+\end{equation}
+These estimates are stronger than the required exponents $-\beta$, $1-\beta$, and $2-\beta$.
+
+\begin{proposition}[Second-level model bound]\label{prop:second-level-bound}
+For every $i,j$,
+\begin{equation}\label{eq:tau-bound-p}
+        |\langle\Pi_z^N\tau_{ij},\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{2-2p},
+        \qquad 0<\lambda\le1,
+\end{equation}
+uniformly in $N$, $z\in I\times\T$, and $\varphi\in\mathcal B_m$.  Consequently the model bound required at homogeneity $2-2\beta$ holds uniformly in $N$.
+\end{proposition}
+
+\begin{proof}
+Using \eqref{eq:model-tau-main}, write
+\[
+        \Pi_z^N\tau_{ij}=A_z^N+B_z^N,
+\]
+where
+\[
+        A_z^N=(Y_i^N-Y_i^N(z))\xi_j^N,
+        \qquad
+        B_z^N=-W_i^N(z)\xi_j^N.
+\]
+
+We first treat $A_z^N$ carefully at the distributional level.  Define in rescaled coordinates
+\[
+        \widetilde\varphi_{z,N}^{\lambda}(s,y)
+        =\lambda^{-1}
+        \Bigl(Y_i^N(t+\lambda^2s,x+\lambda y)-Y_i^N(t,x)\Bigr)
+        \varphi(s,y).
+\]
+Uniform $C^m$ bounds on $Y_i^N$ imply that the family
+$\{\widetilde\varphi_{z,N}^{\lambda}\}_{N,z,\lambda,\varphi}$ is bounded in a fixed $C^{m-1}$ test-function class.  Indeed the zeroth-order bound follows from the mean-value theorem, while every spatial derivative introduces a compensating factor $\lambda$ and every time derivative a factor $\lambda^2$.  In physical variables this identity reads
+\[
+        (Y_i^N-Y_i^N(z))\varphi_z^\lambda
+        =\lambda\,(\widetilde\varphi_{z,N}^{\lambda})_z^\lambda.
+\]
+Therefore \eqref{eq:xi-model-bound-p} yields
+\begin{equation}\label{eq:A-bound}
+        |\langle A_z^N,\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{1-p}
+        \le\lambda^{2-2p},
+\end{equation}
+since $p>1$ and $\lambda\le1$.
+
+For $B_z^N$, put $R=r_N(t)$.  If $\lambda R\le c$, where $c$ is the constant in \eqref{eq:rN-comparable}, then $r_N$ is comparable to $R$ throughout the time projection of the test-function support.  Lemma~\ref{lem:pointwise-W} gives
+\begin{align*}
+        |\langle B_z^N,\varphi_z^\lambda\rangle|
+        &\lesssim |W_i^N(z)|
+        \sup_{\supp\varphi_z^\lambda}|\xi_j^N|\\
+        &\lesssim R^{p-2}R^p
+        =R^{2p-2}
+        \lesssim\lambda^{2-2p}.
+\end{align*}
+If instead $\lambda R>c$, the amplitude estimate and \eqref{eq:xi-model-bound-p} give
+\[
+        |W_i^N(z)|\lesssim R^{p-2}\lesssim\lambda^{2-p},
+\]
+and hence
+\[
+        |\langle B_z^N,\varphi_z^\lambda\rangle|
+        \lesssim\lambda^{2-p}\lambda^{-p}
+        =\lambda^{2-2p}.
+\]
+Combining this with \eqref{eq:A-bound} proves \eqref{eq:tau-bound-p}.
+\end{proof}
+
+The re-expansion bounds now follow directly from \eqref{eq:Gamma-X}--\eqref{eq:Gamma-tau} and \eqref{eq:IXi-bound}.  For example, the coefficient lowering $\tau_{ij}$ to $\Xi_j$ must scale like
+\[
+        d_{\s}(z,z')^{|\tau_{ij}|-|\Xi_j|}
+        =d_{\s}(z,z')^{2-\beta},
+\]
+and \eqref{eq:IXi-bound} gives the stronger power $2-p>2-\beta$.  The other cases are either identical or polynomial.
+
+\subsection{Construction of the limiting model and convergence in model norm}
+
+Define
+\[
+        \xi_i=LW_i,
+        \qquad
+        Q_i=K*\xi_i=W_i+Y_i,
+        \qquad
+        Y_i=S*W_i.
+\]
+The identity for $Q_i$ follows distributionally from $LK=\delta+S$.  Proposition~\ref{prop:first-level}, Lemma~\ref{lem:W-holder}, and \eqref{eq:Y-conv-smooth} give
+\begin{equation}\label{eq:Q-convergence}
+        \xi_i^N\to\xi_i\text{ in }\cC_{\s}^{-\beta},
+        \qquad
+        Q_i^N\to Q_i\text{ in }\cC_{\s}^{2-\beta}.
+\end{equation}
+
+We define the limiting model by the same formulas as above.  In particular,
+\begin{equation}\label{eq:limit-tau}
+        \Pi_z\tau_{ij}
+        =(Y_i-Y_i(z))\xi_j-W_i(z)\xi_j.
+\end{equation}
+This is a well-defined distribution: the first multiplier is smooth and the second multiplier is the scalar $W_i(z)$.  The limiting re-expansion is obtained from \eqref{eq:Gamma-X}--\eqref{eq:Gamma-tau} by replacing $Q_i^N$ with $Q_i$.  The uniform estimates above pass to the limit, so this is an admissible model with finite model norm on $I$.
+
+\begin{proposition}[Convergence in model topology]\label{prop:model-convergence}
+On the finite truncation needed by the fixed-point problem, the smooth admissible noncanonical models $Z_N=(\Pi^N,\Gamma^N)$ converge to $Z=(\Pi,\Gamma)$ in the model topology associated with the homogeneity assignment $|\Xi_i|=-\beta$ on $I\times\T$.  With the full extensions chosen as in Subsection~\ref{subsec:full-extension}, the extensions converge on every fixed finite homogeneity cutoff as well.
+\end{proposition}
+
+\begin{proof}
+For $\Xi_i$ the claim is exactly the first convergence in \eqref{eq:Q-convergence}.  For $\mathsf X\Xi_i$, multiplication by the centred coordinate gains one power of $\lambda$, so the same convergence gives the model norm at homogeneity $1-\beta$.  For $\mathcal I(\Xi_i)$ and the corresponding structure-group coefficient, the second convergence in \eqref{eq:Q-convergence} gives directly
+\[
+        \sup_{z\ne z'}
+        \frac{|(Q_i^N-Q_i)(z)-(Q_i^N-Q_i)(z')|}
+             {d_{\s}(z,z')^{2-\beta}}
+        \longrightarrow0.
+\]
+The polynomial sector is independent of $N$.
+
+It remains to prove convergence of $\tau_{ij}$.  Fix $\lambda_0\in(0,1)$.  For $\lambda\in[\lambda_0,1]$, subtract \eqref{eq:limit-tau} from \eqref{eq:model-tau-main}.  The difference is a sum of
+\begin{align*}
+ &(Y_i^N-Y_i^N(z))(\xi_j^N-\xi_j),\\
+ &\bigl[(Y_i^N-Y_i)-(Y_i^N(z)-Y_i(z))\bigr]\xi_j,\\
+ &-W_i^N(z)(\xi_j^N-\xi_j),\\
+ &-(W_i^N(z)-W_i(z))\xi_j.
+\end{align*}
+The first and third terms tend to zero uniformly in $z$, $\lambda\in[\lambda_0,1]$, and $\varphi\in\mathcal B_m$ by $\xi_j^N\to\xi_j$ in $\cC_{\s}^{-\beta}$ and the uniform smooth/amplitude bounds on the multipliers.  The second tends to zero by \eqref{eq:Y-conv-smooth}, and the fourth by the uniform convergence \eqref{eq:WN-uniform-conv}.  Hence the second-level model seminorm restricted to $\lambda\ge\lambda_0$ tends to zero.
+
+For $0<\lambda<\lambda_0$, both the approximating and limiting second levels satisfy the stronger $p$-bound \eqref{eq:tau-bound-p}; the latter follows by passage to the limit at every fixed test scale.  Therefore
+\[
+        \lambda^{-(2-2\beta)}
+        |\langle(\Pi_z^N-\Pi_z)\tau_{ij},\varphi_z^\lambda\rangle|
+        \lesssim
+        \lambda^{(2-2p)-(2-2\beta)}
+        =\lambda^{2(\beta-p)}
+        \le\lambda_0^{2(\beta-p)}.
+\]
+First choose $\lambda_0$ so small that this is arbitrarily small, and then choose $N$ large for the fixed-scale part.  This proves convergence of the $\Pi$-seminorm for $\tau_{ij}$.
+
+Finally, the only non-polynomial coefficient of $\Gamma^N$ in the displayed truncation is an increment of $Q_i^N$, both in \eqref{eq:Gamma-IXi} and \eqref{eq:Gamma-tau}; its convergence in the required $2-\beta$ H\"older seminorm is already contained in \eqref{eq:Q-convergence}.  This proves convergence in the truncated model topology.  The last assertion of the proposition follows from the continuous extension procedure described in Subsection~\ref{subsec:full-extension}.
+\end{proof}
+
+\subsection{The classical equation represented by a smooth model}\label{subsec:model-to-pde}
+
+We next derive, rather than assume, the smooth PDE encoded by $Z_N$.  It is important here to use the \emph{full} heat solution operator, not only the singular kernel $K$ used to define the abstract integration map.  Let $\widehat{\mathcal K}$ denote the canonical lift of convolution with the smooth kernel $\widehat K$ from \eqref{eq:heat-kernel-decomposition}; its values lie entirely in the smooth/polynomial sector.  If $F$ is a modelled distribution supported in positive times, the standard Schauder construction gives
+\begin{equation}\label{eq:full-heat-reconstruction}
+        \mathcal R^N\bigl(\mathcal K_\gamma+\widehat{\mathcal K}\bigr)F
+        =P*\mathcal R^N F.
+\end{equation}
+For the initial-value problem we apply this operator to the positive-time restriction of the right hand side, so that the convolution on the right of \eqref{eq:full-heat-reconstruction} is equivalently the Duhamel integral from time $0$ to the current time.
+
+Let $U_N$ solve the standard abstract fixed-point problem at regularity $\gamma$,
+\begin{equation}\label{eq:abstract-fixed-point}
+        U_N=\mathcal P u_0+
+        \bigl(\mathcal K_\gamma+\widehat{\mathcal K}\bigr)
+        \mathbf 1_{t>0}
+        \left(\sum_{j=1}^4 G_j(U_N)\Xi_j\right),
+\end{equation}
+where $G_j$ denotes the canonical lift of the smooth map $g_j$, $\mathcal P u_0$ is the lifted homogeneous heat evolution of the initial condition, and $\mathbf 1_{t>0}$ denotes the standard positive-time restriction used in the local initial-value theory.  Let
+\[
+        u_N=\mathcal R^N U_N.
+\]
+
+The smooth operator $\widehat{\mathcal K}$ changes only polynomial/smooth coefficients in the local expansion of $U_N$ and creates no copy of the abstract symbol $\mathcal I(\Xi_i)$.  Hence, by the explicit truncation above, the coefficient of $\mathcal I(\Xi_i)$ in $U_N(z)$ is exactly $g_i(u_N(z))$: the leading term $g_i(u_N)\Xi_i$ integrates through the singular operator to $g_i(u_N)\mathcal I(\Xi_i)$, whereas the integrations of $\mathsf X\Xi_i$ and $\tau_{ki}$ have homogeneities $3-\beta$ and $4-2\beta$, both strictly larger than $\gamma$.  Thus, writing $a_N(z)$ for the (irrelevant here) coefficient of the spatial polynomial,
+\begin{equation}\label{eq:U-local-expansion}
+        U_N(z)=u_N(z)\mathbf1+a_N(z)\mathsf X
+        +\sum_i g_i(u_N(z))\mathcal I(\Xi_i)
+        \quad\text{below homogeneity }\gamma.
+\end{equation}
+
+Taylor expansion of $g_j$ in the model space and multiplication by $\Xi_j$ now give, below the right-hand-side cutoff $\delta$,
+\begin{align}
+        G_j(U_N(z))\Xi_j
+        ={}&g_j(u_N(z))\Xi_j
+        +a_N(z)Dg_j(u_N(z))\,\mathsf X\Xi_j\notag\\
+        &+\sum_iDg_j(u_N(z))g_i(u_N(z))\,\tau_{ij}.
+        \label{eq:rhs-local-expansion}
+\end{align}
+There are no quadratic Taylor terms below $\delta$, since their first possible noise-containing homogeneity is $4-3\beta>\delta$.
+
+For a smooth model, reconstruction of a modelled distribution of positive modelled regularity is the smooth function obtained by evaluating its local model at the base point.  Applying $\Pi_z^N$ to \eqref{eq:rhs-local-expansion} and setting the evaluation point equal to $z$ gives
+\[
+        \Pi_z^N\Xi_j(z)=\xi_j^N(z),
+        \qquad
+        \Pi_z^N(\mathsf X\Xi_j)(z)=0,
+        \qquad
+        \Pi_z^N\tau_{ij}(z)=-C_{ij}^N(z).
+\]
+Consequently
+\begin{equation}\label{eq:reconstructed-rhs}
+        \mathcal R^N\left(\sum_jG_j(U_N)\Xi_j\right)
+        =\sum_jg_j(u_N)\xi_j^N
+        -\sum_{i,j}C_{ij}^N Dg_j(u_N)g_i(u_N).
+\end{equation}
+Set
+\[
+        f_N:=\sum_{j=1}^4g_j(u_N)\xi_j^N
+        -\sum_{i,j=1}^4C_{ij}^N Dg_j(u_N)g_i(u_N).
+\]
+By \eqref{eq:full-heat-reconstruction}, reconstruction of \eqref{eq:abstract-fixed-point} gives the ordinary mild equation
+\begin{equation}\label{eq:mild-smooth-N}
+        u_N(t)=P_tu_0+\int_0^t P_{t-s}f_N(s)\,\dd s.
+\end{equation}
+Applying $L$ to \eqref{eq:mild-smooth-N} therefore yields \emph{exactly}
+\begin{equation}\label{eq:smooth-noncanonical-N}
+        Lu_N
+        =\sum_{j=1}^4g_j(u_N)\xi_j^N
+        -\sum_{i,j=1}^4C_{ij}^N Dg_j(u_N)g_i(u_N),
+        \qquad u_N(0)=u_0.
+\end{equation}
+Indeed the potentially troublesome smooth remainder cancels because $P=K+\widehat K$ and
+$L(K+\widehat K)=\delta$; using $\mathcal K_\gamma$ alone would instead produce the erroneous extra term $S*f_N$.  This direct calculation is the only model-to-PDE identification used below.  No theorem about a renormalisation-group action is invoked.
+
+\section{Identification of the exploding solution}
+
+We now pass from the smooth noncanonical models to the limiting model.  The initial condition is
+\begin{equation}\label{eq:initial-data}
+        u_0(x)=e^4e(x).
+\end{equation}
+
+\begin{proposition}\label{prop:identification}
+Let $T<T_*$.  For all sufficiently large $N$, the regularity-structure solution driven by $Z_N$ is, on $[0,T]\times\T$,
+\begin{equation}\label{eq:uN-profile}
+        u_N(t,x)=r(t)e(x).
+\end{equation}
+The regularity-structure solution driven by the limiting model $Z$ exists on $[0,T]$ and satisfies the same identity.
+\end{proposition}
+
+\begin{proof}
+Choose $N_0$ so large that
+\[
+        \sup_{0\le t\le T}r(t)<N_0.
+\]
+For every $N\ge N_0$, the cutoff in \eqref{eq:rN-def} is inactive on $[0,T]$, and $\vartheta=1$ there.  Hence
+\[
+        r_N=r,\qquad b_N=b,\qquad W_i^N=W_i,
+        \qquad \xi_i^N=\xi_i,
+        \qquad C_{ij}^N=C_{ij}
+\]
+on $[0,T]\times\T$.  Proposition~\ref{prop:smooth-solution} shows that $r(t)e(x)$ solves the classical equation \eqref{eq:smooth-noncanonical-N}.  For fixed $N$ the coefficients in that equation are smooth in $(t,x)$ and globally Lipschitz in the state variable: this follows from $g_i\in C_b^\infty$ and from smoothness of $\xi_i^N,C_{ij}^N$.  Classical uniqueness therefore gives \eqref{eq:uN-profile}.  By Subsection~\ref{subsec:model-to-pde}, this classical solution is precisely the reconstruction of the abstract fixed-point solution driven by $Z_N$.
+
+It remains to justify passage to $Z$.  We spell out the usual finite-step stability argument.  On the fixed interval $[0,T]$, the profile $r(t)e(x)$ is bounded in every classical spatial H\"older norm, and Proposition~\ref{prop:model-convergence} gives a uniform bound on the model norms of $Z_N$ and $Z$.  The local fixed-point theorem for semilinear equations in regularity structures therefore yields the following uniform statement on bounded sets: there exists $h>0$, depending only on the common model bound, on finitely many $C_b^k$ norms of the $g_i$, and on a bound for the current state, such that the solution map is defined and continuous on every interval of length at most $h$.
+
+Choose a finite partition
+\[
+        0=t_0<t_1<\cdots<t_M=T,
+        \qquad t_{m+1}-t_m\le h,
+\]
+with the state bound taken large enough to contain the compact set
+$\{r(t)e(\cdot):0\le t\le T\}$.  On $[t_0,t_1]$, convergence $Z_N\to Z$ and continuity of the local solution map imply convergence of $U_N$ to the solution $U$ driven by $Z$.  Since every reconstruction $u_N$ equals $re$, uniqueness gives $\mathcal R U=re$ there.  In particular the terminal state at $t_1$ is the same bounded state $r(t_1)e$.  Restarting the fixed point at $t_1$ and repeating the argument yields the same conclusion on $[t_1,t_2]$.  After finitely many steps one obtains a solution driven by $Z$ on all of $[0,T]$ and
+\[
+        \mathcal R U(t,x)=r(t)e(x),\qquad 0\le t\le T.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+The construction of $g_i$, the limiting admissible model $Z$, and the initial condition is complete.  Since $T<T_*$ in Proposition~\ref{prop:identification} was arbitrary,
+\[
+        u(t,x)=r(t)e(x),\qquad 0\le t<T_*.
+\]
+By Lemma~\ref{lem:r-explodes},
+\begin{equation}\label{eq:Linfty-explosion}
+        \|u(t,\cdot)\|_{L^\infty(\T)}=r(t)\longrightarrow\infty
+        \qquad(t\uparrow T_*).
+\end{equation}
+
+For completeness, we state the continuation criterion being used.  Fix any
+\[
+        0<\eta<2-\beta.
+\]
+For a model whose norm remains finite on a compact time interval, the local fixed-point construction can be restarted from any finite $\cC^\eta$ state; the restart time depends locally only on the $\cC^\eta$ norm of that state, the model norm, and finitely many bounded derivatives of the coefficients.  Consequently, if the maximal lifetime is finite while the model remains controlled, then the $\cC^\eta$ norm of the reconstructed solution must become unbounded.  This is the standard continuation consequence of the local solution theorem; see \cite{Hairer2014}.  Since $\|f\|_{L^\infty}\le\|f\|_{\cC^\eta}$, \eqref{eq:Linfty-explosion} rules out any continuation through $T_*$.
+
+Proposition~\ref{prop:first-level} gives
+\[
+        \xi_i\in\bigcap_{\varepsilon>0}\cC_{\s}^{-1-\varepsilon},
+\]
+while Proposition~\ref{prop:model-convergence} gives an admissible limiting model with finite model norm on the fixed interval $I$ containing times strictly beyond $T_*$.  This proves all assertions.
+\end{proof}
+
+\section{Comments on the role of the construction}
+
+The example has two important features.
+
+First, the target dimension is genuinely two.  The solution winds around the expanding circle $r(t)e(x)$, so the spatial derivative does not vanish everywhere.  This allows oscillations at spatial frequency comparable to $r(t)$ while the heat potentials $W_i$ vanish as $t\uparrow T_*$.
+
+Second, the four driving components are used in an essential way in this version.  The identities
+\[
+        \sum_iH_i(u)^2=2,
+        \qquad
+        \sum_iH_i(u)L(bH_i(u))=2b'+br^2
+\]
+are what create the outward radial velocity while preserving the smallness of the potentials.  A one-noise, two-dimensional version would require a different mechanism.
+
+\begin{thebibliography}{9}
+
+\bibitem{Hairer2014}
+M. Hairer,
+\emph{A theory of regularity structures},
+Invent. Math. \textbf{198} (2014), no.~2, 269--504.
+
+\bibitem{BHZ2019}
+Y. Bruned, M. Hairer and L. Zambotti,
+\emph{Algebraic renormalisation of regularity structures},
+Invent. Math. \textbf{215} (2019), no.~3, 1039--1156.
+
+\bibitem{CH16}
+A. Chandra and M. Hairer,
+\emph{An analytic BPHZ theorem for regularity structures},
+arXiv:1612.08138 (2016).
+
+\end{thebibliography}
+
+\end{document}
