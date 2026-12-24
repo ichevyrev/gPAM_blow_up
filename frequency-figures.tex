@@ -1,0 +1,167 @@
+% Spatial axes use units of pi/16 for the supports and pi/(16n) for the switch.
+% For the spatial profiles use B_a(z) = exp(-a z^2/(1-z^2)) on |z|<1,
+% extended by zero. The samples below give -B_4''/8 and B_2, respectively.
+% The normalisations in the text are independent of the drawing scale.
+\definecolor{lowwave}{RGB}{21,80,129}
+\definecolor{highwave}{RGB}{174,69,21}
+\definecolor{gapbump}{RGB}{64,81,77}
+\tikzset{
+  phase axis/.style={draw=black!60, line width=.45pt},
+  phase guide/.style={draw=black!34, densely dotted, line width=.45pt},
+  pics/profile/.style={code={
+    \draw[line width=.95pt,line join=round]
+      (-1,0) -- plot[smooth] coordinates {
+      (-0.9,-0.0002) (-0.85,-0.0248) (-0.8,-0.1977) (-0.75,-0.53)
+      (-0.7,-0.8426) (-0.65,-0.9976) (-0.6,-0.973) (-0.55,-0.8122)
+      (-0.5,-0.5728) (-0.45,-0.3026) (-0.4,-0.0345) (-0.35,0.2123)
+      (-0.3,0.4278) (-0.25,0.6081) (-0.2,0.7527) (-0.15,0.8626)
+      (-0.1,0.9395) (-0.05,0.985) (0,1) (0.05,0.985)
+      (0.1,0.9395) (0.15,0.8626) (0.2,0.7527) (0.25,0.6081)
+      (0.3,0.4278) (0.35,0.2123) (0.4,-0.0345) (0.45,-0.3026)
+      (0.5,-0.5728) (0.55,-0.8122) (0.6,-0.973) (0.65,-0.9976)
+      (0.7,-0.8426) (0.75,-0.53) (0.8,-0.1977) (0.85,-0.0248)
+      (0.9,-0.0002)
+      } -- (1,0);
+  }},
+  pics/subtraction/.style={code={
+    \draw[draw=gapbump,fill=gapbump!35,line width=.7pt]
+      (-1,0) -- plot[smooth] coordinates {
+      (-0.9,0.0002) (-0.8,0.0286) (-0.7,0.1464) (-0.6,0.3247)
+      (-0.5,0.5134) (-0.4,0.6832) (-0.3,0.8205) (-0.2,0.92)
+      (-0.1,0.98) (0,1) (0.1,0.98) (0.2,0.92)
+      (0.3,0.8205) (0.4,0.6832) (0.5,0.5134) (0.6,0.3247)
+      (0.7,0.1464) (0.8,0.0286) (0.9,0.0002)
+      } -- (1,0);
+  }}
+}
+
+\newcommand{\frequencySupports}{%
+\begin{tikzpicture}[x=.375cm,y=1cm,font=\small]
+  % A coloured band marks the entire allowed interval in each row.
+  \fill[lowwave!8] (12,.6) rectangle (20,1.8);
+  \foreach \a in {6,22}
+    \fill[highwave!10] (\a,-.6) rectangle ++(4,1.2);
+  \foreach \a in {6,10,12,20,22,26}
+    \draw[phase guide] (\a,-.6) -- (\a,1.8);
+  \draw[phase axis] (12,1.86) -- (12,1.96) -- (20,1.96) -- (20,1.86);
+  \node[fill=white,inner sep=2pt] at (16,1.96) {$J$};
+  \node[left] at (12,1.96) {$3\pi/4$};
+  \node[right] at (20,1.96) {$5\pi/4$};
+  \foreach \h in {0,1.2}
+    \draw[phase axis,->] (0,\h) -- (32.7,\h);
+  \node[left] at (-.25,1.2) {$\textcolor{lowwave}{f(x)},\,\textcolor{gapbump}{c(x)}$};
+  \node[left] at (-.25,0) {$\textcolor{highwave}{f(2x)},\,\textcolor{gapbump}{c(2x)}$};
+  \pic[lowwave,xscale=1.9,yscale=.46] at (14,1.2) {profile};
+  \pic[xscale=1.9,yscale=.46] at (18,1.2) {subtraction};
+  \foreach \a in {7,23}{
+    \pic[highwave,xscale=.95,yscale=.46] at (\a,0) {profile};
+    \pic[xscale=.95,yscale=.46] at (\a+2,0) {subtraction};
+  }
+  \foreach \a/\lab in {0/0,8/{\pi/2},16/\pi,24/{3\pi/2},32/{2\pi}}{
+    \draw[phase axis] (\a,.06) -- (\a,-.06);
+    \node[below,text height=1.6ex] at (\a,-.6) {$\lab$};
+  }
+  \node[right] at (32.7,0) {$x$};
+\end{tikzpicture}%
+}
+
+% The symmetric choice theta(y-1) = pi/2 * S(2y-1/2), with
+% S(u) = exp(-1/u)/(exp(-1/u)+exp(-1/(1-u))) for 0<u<1.
+% The falling part of psi, in units of 1/4 on the horizontal axis.
+\newcommand{\windowEdge}{%
+  plot[smooth] coordinates {
+    (1,1) (1.1,1) (1.2,1) (1.3,0.99998)
+    (1.4,0.99935) (1.5,0.9948) (1.6,0.97936) (1.7,0.94556)
+    (1.8,0.8889) (1.9,0.8087) (2,0.70711) (2.1,0.58822)
+    (2.2,0.4581) (2.3,0.32546) (2.4,0.20213) (2.5,0.10188)
+    (2.6,0.03608) (2.7,0.00646) (2.8,0.00022) (2.9,0)
+    (3,0)
+  }%
+}
+\newcommand{\windowCurve}{%
+  \draw (-1,1) -- (1,1);
+  \draw \windowEdge;
+  \draw[xscale=-1] \windowEdge;
+}
+
+\newcommand{\frequencyWindow}{%
+\begin{tikzpicture}[x=1.02cm,y=1.85cm,font=\small]
+  \fill[black!5] (1,0) rectangle (3,1);
+  \foreach \a in {-3,-1,1,3,5,7}
+    \draw[phase guide] (\a,0) -- (\a,1);
+  \draw[phase guide] (-4,.7071) -- (2,.7071) -- (2,0);
+  \draw[phase guide] (-4,1) -- (-1,1);
+  \draw[phase axis,->] (-4,0) -- (8.25,0) node[right] {$y$};
+  \draw[phase axis,->] (-4,0) -- (-4,1.22);
+  \foreach \a/\lab in {0/0,.7071/{1/\sqrt{2}},1/1}
+    \node[left] at (-4,\a) {$\lab$};
+  \foreach \a/\lab in {-3/{-\tfrac34},-1/{-\tfrac14},0/0,1/{\tfrac14},
+                       2/{\tfrac12},3/{\tfrac34},4/1,5/{\tfrac54},7/{\tfrac74}}{
+    \draw[phase axis] (\a,0) -- ++(0,-.045);
+    \node[below,text height=1.9ex] at (\a,-.045) {$\lab$};
+  }
+  \begin{scope}[lowwave,line width=1.2pt]
+    \windowCurve
+    \node[above] at (0,1) {$\psi(y)$};
+  \end{scope}
+  \begin{scope}[shift={(4,0)},highwave,line width=1.2pt,dashed]
+    \windowCurve
+    \node[above] at (0,1) {$\psi(y-1)$};
+  \end{scope}
+  \fill (2,.7071) circle[radius=1.35pt];
+\end{tikzpicture}%
+}
+
+% Samples of cos^2(theta(y-1)) with horizontal coordinate 4y.
+\newcommand{\weightCurve}{%
+  (0,1) -- plot[smooth] coordinates {
+      (1,1) (1.1,1) (1.2,1) (1.3,1)
+      (1.4,0.9987) (1.5,0.9896) (1.6,0.9591) (1.7,0.8941)
+      (1.8,0.7901) (1.9,0.654) (2,0.5) (2.1,0.346)
+      (2.2,0.2099) (2.3,0.1059) (2.4,0.0409) (2.5,0.0104)
+      (2.6,0.0013) (2.7,0) (2.8,0) (2.9,0)
+      (3,0)
+    } -- (4,0)%
+}
+
+\newcommand{\frequencySwitch}{%
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=1.35cm,y=2.15cm]
+    \fill[black!4] (1,0) rectangle (3,1);
+    \foreach \a in {1,2,3} \draw[phase guide] (\a,0) -- (\a,1);
+    \draw[phase guide] (0,.5) -- (4,.5);
+    \draw[phase axis,->] (0,0) -- (4.22,0) node[right] {$y$};
+    \draw[phase axis,->] (0,0) -- (0,1.17);
+    \foreach \a/\lab in {0/0,1/{\tfrac14},2/{\tfrac12},3/{\tfrac34},4/1}{
+      \draw[phase axis] (\a,0) -- ++(0,-.035);
+      \node[below,text height=1.9ex] at (\a,-.035) {$\lab$};
+    }
+    \foreach \a/\lab in {.5/{\tfrac12},1/1}
+      \node[left] at (0,\a) {$\lab$};
+    \draw[lowwave,line width=1.2pt] \weightCurve;
+    \begin{scope}[shift={(4,0)},xscale=-1]
+      \draw[highwave,line width=1.2pt,dashed] \weightCurve;
+    \end{scope}
+    \node[lowwave,above] at (.7,1) {$p_n^2$};
+    \node[highwave,above] at (3.3,1) {$p_{2n}^2$};
+  \end{scope}
+  \begin{scope}[shift={(8cm,0)},x=.19cm,y=1cm]
+    \foreach \h/\lab in {2.35/0,1.2/{\tfrac12},.05/1}{
+      \node[left] at (-.35,\h) {$y=\lab$};
+      \draw[phase axis] (0,\h) -- (32,\h);
+    }
+    \pic[lowwave,xscale=1.9,yscale=.42] at (14,2.35) {profile};
+    \pgfmathsetmacro{\halfheight}{.42/sqrt(2)}
+    \pic[lowwave,xscale=1.9,yscale=\halfheight] at (14,1.2) {profile};
+    \foreach \a in {7,23}{
+      \pic[highwave,xscale=.95,yscale=\halfheight] at (\a,1.2) {profile};
+      \pic[highwave,xscale=.95,yscale=.42] at (\a,.05) {profile};
+    }
+    \foreach \a/\lab in {0/0,16/{\pi/n},32/{2\pi/n}}{
+      \draw[phase axis] (\a,.11) -- (\a,-.01);
+      \node[below,text height=1.6ex] at (\a,-.06) {$\lab$};
+    }
+    \node[right] at (32,.05) {$x$};
+  \end{scope}
+\end{tikzpicture}%
+}

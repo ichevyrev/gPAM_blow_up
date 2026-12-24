@@ -1,0 +1,205 @@
+% Diagrams for the proof. Colours and the axis styles are in frequency-figures.tex.
+\tikzset{
+  proof arrow/.style={->,>=stealth,line width=.65pt,draw=black!82},
+  retained band/.style={draw=lowwave,fill=lowwave!70,line width=.6pt},
+  omitted band/.style={draw=highwave,fill=white,line width=.8pt}
+}
+
+% Both rows use the same frequency axis. Each horizontal unit is n.
+\newcommand{\fourierGap}{%
+\begin{tikzpicture}[x=2.24cm,y=1cm,font=\small]
+  \foreach \m in {-2,...,2}
+    \draw[phase guide] (\m,0) -- (\m,1.27);
+  \foreach \h in {0,1.27}
+    \draw[phase axis,->] (-2.62,\h) -- (2.65,\h) node[right] {$k$};
+  \node[left,lowwave] at (-2.68,1.27) {$R\,e(x)$};
+  \node[left,highwave] at (-2.68,0) {$v_n(t,x)$};
+  \fill[lowwave] (0,1.27) circle[radius=2.6pt];
+  \foreach \m in {-2,-1,1,2}{
+    \draw[phase axis] (\m,1.21) -- (\m,1.33);
+    \fill[highwave] (\m,0) circle[radius=2.35pt];
+  }
+  \draw[highwave,fill=white,line width=.9pt] (0,0) circle[radius=2.5pt];
+  \foreach \m/\lab in {-2/{1-2n},-1/{1-n},0/1,1/{1+n},2/{1+2n}}
+    \node[below,text height=1.6ex] at (\m,-.065) {$\lab$};
+  \foreach \m in {-1,1}{
+    \draw[<->,>=stealth,black!75,line width=.55pt,shorten <=1pt,shorten >=1pt]
+      (0,.66) -- node[midway,fill=white,inner sep=2pt] {$n$} (\m,.66);
+    \node[fill=white,inner sep=1pt,text=highwave] at (2.36*\m,0) {$\cdots$};
+  }
+\end{tikzpicture}%
+}
+
+% The actual angles for n=8 are 45 and 22.5 degrees. One division
+% of either circle corresponds to 2 pi units of Euclidean arc length.
+\newcommand{\equalArcs}{%
+\begin{tikzpicture}[font=\small]
+  \fill[lowwave!11] (0,0) -- (135:1) arc (135:180:1) -- cycle;
+  \fill[highwave!10] (0,0) -- (22.5:2) arc (22.5:45:2) -- cycle;
+  \foreach \a in {135,180} \draw[lowwave!65] (0,0) -- (\a:1);
+  \foreach \a in {22.5,45} \draw[highwave!65] (0,0) -- (\a:2);
+  \foreach \rad/\step/\col in {1/45/lowwave,2/22.5/highwave}{
+    \draw[\col!65,line width=.6pt] (0,0) circle[radius=\rad cm];
+    \foreach \a in {0,\step,...,359}
+      \draw[\col!80,line width=.55pt] (\a:{\rad-.06}) -- (\a:{\rad+.06});
+  }
+  \draw[lowwave,line width=2.2pt] (135:1) arc (135:180:1);
+  \draw[highwave,line width=2.2pt] (22.5:2) arc (22.5:45:2);
+  \draw[lowwave] (0,0) -- (225:1)
+    node[pos=.55,below right,inner sep=1pt] {$n$};
+  \draw[highwave] (0,0) -- (325:2)
+    node[pos=.74,above right,inner sep=1pt] {$2n$};
+  \fill (0,0) circle[radius=1.2pt];
+  \begin{scope}[xshift=4cm]
+    \node at (0,1.07) {Radius};
+    \node at (3.4,1.07) {Angular period};
+    \node at (6.8,1.07) {Arc length};
+    \draw[black!35,line width=.45pt] (-.94,.72) -- (7.94,.72);
+    \foreach \h/\col/\rad/\numerator in
+      {.14/lowwave/n/{2\pi},-1/highwave/{2n}/{\pi}}{
+      \node[\col,font=\normalsize] at (0,\h) {$\rad$};
+      \node at (1.7,\h) {$\times$};
+      \node[\col,font=\normalsize] at (3.4,\h) {$\displaystyle\frac{\numerator}{n}$};
+      \node at (5.1,\h) {$=$};
+      \node[\col,font=\normalsize] at (6.8,\h) {$2\pi$};
+    }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% Schematic, at one fixed radius outside the cutoff. The angle belongs
+% to the point on the circle, not to the point on the corrected curve.
+\newcommand{\stateRecovery}{%
+\begin{tikzpicture}[font=\small]
+  \draw[lowwave,dashed,line width=.95pt] (0,0) circle[radius=1.8cm];
+  \draw[highwave,line width=1.05pt]
+    plot[domain=0:360,samples=121,smooth cycle,variable=\a]
+      ({\a}:{1.8+.42*cos(4*(\a-38))});
+  \coordinate (w) at (27:1.8);
+  \coordinate (u) at (38:2.22);
+  \draw[phase axis] (0,0) -- (1.24,0);
+  \draw[phase axis] (.56,0) arc[start angle=0,end angle=27,radius=.56cm];
+  \node at (13.5:.85) {$x$};
+  \draw[lowwave,line width=.7pt] (0,0) -- (w)
+    node[midway,above left,inner sep=1pt] {$R$};
+  \fill (0,0) circle[radius=1.15pt] node[below left,inner sep=1.5pt] {$0$};
+  \draw[proof arrow,shorten >=1pt] (w) -- (u) node[pos=.45,right,inner sep=8.5pt] {$v$};
+  \fill[lowwave] (w) circle[radius=1.8pt];
+  \node[lowwave] at (1.36,.47) {$w$};
+  \fill[highwave] (u) circle[radius=1.8pt] node[above right,inner sep=3pt] {$u$};
+  \begin{scope}[xshift=4.5cm,font=\normalsize]
+    \node[highwave] (state) at (0,1.05) {$u(t,x)$};
+    \node[lowwave] (polar) at (5.4,1.05) {$w=R(t)e(x)$};
+    \node (value) at (2.7,-1.15) {$b(t,x)e(x)$};
+    \draw[proof arrow] (state) -- node[above] {$\Phi^{-1}$} (polar);
+    \draw[proof arrow] (state) -- node[below left] {$g$} (value);
+    \draw[proof arrow] (polar) -- node[below right] {$B$} (value);
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% Both panels use the moving frame (e,e^\perp). The component signs
+% shown correspond to a rising, positive part of the active wave.
+\newcommand{\tangentImage}{%
+\begin{tikzpicture}[font=\small,>=stealth]
+  \draw[black!45,line width=.65pt] (-2.4,0) ++(-18:2.4)
+    arc[start angle=-18,end angle=43,radius=2.4cm];
+  \draw[phase axis] (-2.4,0) -- (0,0) node[midway,below] {$R$};
+  \fill (-2.4,0) circle[radius=1.1pt] node[below] {$0$};
+  \draw[phase axis,->] (0,0) -- (1.12,0) node[right] {$e$};
+  \draw[lowwave,->,line width=1.35pt] (0,0) -- (0,1.58)
+    node[midway,right] {$e^\perp$};
+  \fill[lowwave] (0,0) circle[radius=1.6pt] node[below right,inner sep=2pt] {$w$};
+  \draw[proof arrow] (2,.62) -- node[above=2pt] {$D_wB(w)$} (4.15,.62);
+  \begin{scope}[xshift=5cm]
+    \draw[phase axis,->] (0,0) -- (0,1.48) node[left] {$e^\perp$};
+    \draw[phase axis,->] (0,0) -- (3.8,0) node[right] {$e$};
+    \draw[lowwave,densely dashed,line width=.8pt] (0,0) -- (3,0)
+      node[midway,below=2pt] {$f'(nx)\,e$};
+    \draw[lowwave,densely dashed,line width=.8pt] (3,0) -- (3,.54)
+      node[above right,inner sep=2pt] {$\tfrac{f(nx)}{n}\,e^\perp$};
+    \draw[highwave,->,line width=1.35pt] (0,0) -- (3,.54)
+      node[pos=.47,above=4pt] {$D_wB(w)e^\perp$};
+    \fill (0,0) circle[radius=1.25pt];
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% Horizontal coordinates are physical times before translation. Compute
+% the endpoints directly from |log_2 R(t) - j| <= 3/4.
+\newcommand{\sourceIntervals}{%
+\begin{tikzpicture}[x=10.4cm,y=.415cm,font=\small]
+  \foreach \a in {0,.2,.4,.8}
+    \draw[phase guide] (\a,0) -- (\a,8.5);
+  \draw[black!65,line width=.6pt] (1,0) -- (1,8.5);
+  \draw[phase axis,->] (-.2,0) -- (1.07,0) node[right] {$t$};
+  \foreach \a in {0,0.2,0.4,0.6,0.8,1}{
+    \draw[phase axis] (\a,0) -- ++(0,-.17);
+    \node[below] at (\a,-.17) {$\a$};
+  }
+  \node at (-.231,9) {$j$};
+  \foreach \j in {2,...,9}{
+    \pgfmathsetmacro{\startTime}{1-1/((\j-.75)*ln(2))}
+    \pgfmathsetmacro{\endTime}{1-1/((\j+.75)*ln(2))}
+    \node at (-.231,10-\j) {$\j$};
+    \draw[black!12,line width=.4pt] (-.2,10-\j) -- (\startTime,10-\j);
+    \ifnum\j<5
+      \draw[retained band] (\startTime,10-\j-.23) rectangle (\endTime,10-\j+.23);
+    \else
+      \draw[omitted band] (\startTime,10-\j-.23) rectangle (\endTime,10-\j+.23);
+    \fi
+  }
+  \draw[black!70,densely dashed] (.6,0) -- (.6,8.5) node[above] {$S$};
+  \node[highwave] at (.873,.54) {$\cdots$};
+  \fill[white] (.014,.86) rectangle (.405,3.98);
+  \draw[retained band] (.04,3.04) rectangle (.088,3.50);
+  \node[right] at (.098,3.27) {Retained ($j\le4$)};
+  \draw[omitted band] (.04,1.51) rectangle (.088,1.97);
+  \node[right] at (.098,1.74) {Omitted ($j>4$)};
+\end{tikzpicture}%
+}
+
+% C=1+cos(x)/2 and kappa=2 on the pictured slice. Use degrees in
+% the TikZ trigonometric functions, with 16 samples per oscillation.
+\newcommand{\oscillatoryLimit}{%
+\begin{tikzpicture}[font=\small]
+  \foreach \freq/\offset/\countpts in {3/0/97,12/7.55/385}{
+    \begin{scope}[xshift=\offset cm,x=5.86cm,y=.87cm]
+      \node at (.5,1.36) {$n=\freq$};
+      \foreach \h in {-2,-1,0,1}{
+        \draw[phase guide] (0,\h) -- (1,\h);
+        \node[left] at (0,\h) {$\h$};
+      }
+      \draw[phase axis] (0,-2) -- (0,1.12);
+      \draw[phase axis,->] (0,0) -- (1.065,0) node[right] {$x$};
+      \foreach \a/\lab in {0/0,.5/\pi,1/{2\pi}}{
+        \draw[phase axis] (\a,-2) -- (\a,-2.085);
+        \node[below,text height=1.6ex] at (\a,-2.085) {$\lab$};
+      }
+      \draw[highwave,line width=.72pt,line join=round]
+        plot[domain=0:360,samples=\countpts,smooth,variable=\a]
+          ({\a/360},{-1-.5*cos(\a)+(1-.5*cos(\a))*cos(2*\freq*\a)});
+      \draw[lowwave,line width=1.35pt,preaction={draw=white,line width=2.3pt}]
+        plot[domain=0:360,samples=65,smooth,variable=\a]
+          ({\a/360},{-1-.5*cos(\a)});
+    \end{scope}
+  }
+\end{tikzpicture}%
+}
+
+% Each horizontal segment compares two models at the same grading.
+% Only the long arrow asserts convergence to a fixed target.
+\newcommand{\modelApproximations}{%
+\begin{tikzpicture}[font=\normalsize]
+  \node[highwave] (can) at (0,0) {$M_{\kappa_M} Z_{\mathrm{can}}(\zeta_M)$};
+  \node[lowwave] (trunc) at (6.2,0) {$Z^{N(M)}$};
+  \node (limit) at (11.4,0) {$Z$};
+  \draw[phase axis] (can) -- node[above=2pt,font=\small] {\Cref{lem:closure}}
+    node[below=1pt] {$<\ve_M$} (trunc);
+  \draw[phase axis] (trunc) -- node[above=2pt,font=\small] {\Cref{prop:model}}
+    node[below=1pt] {$<\ve_M$} (limit);
+  \draw[proof arrow,rounded corners=5pt]
+    (can.south) -- (0,-1.34) -- node[midway,fill=white,inner xsep=7pt]
+      {$<2\ve_M=1/(M+1)$} (11.4,-1.34) -- (limit.south);
+\end{tikzpicture}%
+}

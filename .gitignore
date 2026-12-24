@@ -329,3 +329,10 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 counterexample.pdf
+
+# Lean build artifacts and local dependency checkouts
+/.lake/
+
+# Local copies and macOS folder metadata
+/hexagon-source.zip
+.DS_Store
