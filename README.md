@@ -100,3 +100,9 @@ import GPAM
 #check GPAM.Six.canonical_density_moving
 #print axioms GPAM.exists_gpam_blowup_global
 ```
+
+## Licence
+
+The Lean formalisation, verification scripts and accompanying technical documentation are licensed under the [Apache License 2.0](LICENSE).
+
+The manuscript, including its [LaTeX source](counterexample.tex), figures and [PDF](docs/finite-time-blow-up.pdf), is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE-MANUSCRIPT).
